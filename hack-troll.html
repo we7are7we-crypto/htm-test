@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SYSTEM CRITICAL ERROR ⚠️</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 50px;
+            overflow: hidden;
+        }
+        .matrix-text {
+            font-size: 20px;
+            margin-bottom: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 2s steps(40, end);
+        }
+        .error-text {
+            color: red;
+            font-weight: bold;
+            animation: blink 0.5s infinite;
+        }
+        .progress-container {
+            width: 80%;
+            background-color: #222;
+            border: 2px solid #00ff00;
+            margin-top: 30px;
+            height: 30px;
+            position: relative;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: red;
+            transition: width 0.5s ease;
+        }
+        @keyframes blink {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="console">
+        <div class="matrix-text"> Ready... [OK]</div>
+        <div class="matrix-text"> Connecting to Telegram Bot Server... [CONNECTED]</div>
+        <div class="matrix-text" style="color: yellow;"> Warning: 4000 lines of unoptimized code detected!</div>
+        <div class="matrix-text error-text"> ⚠️ CRITICAL INJECTION DETECTED! ⚠️</div>
+        <div class="matrix-text"> [!] Initiating Emergency Source-Code Wipeout...</div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="pBar"></div>
+    </div>
+    <h2 id="status" style="color: red;">در حال پاک‌سازی کل فایل‌های bot.js (۰٪)...</h2>
+
+    <audio id="alarm" loop>
+        <source src="https://www.soundjay.com/buttons/sounds/button-4.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const pBar = document.getElementById('pBar');
+        const status = document.getElementById('status');
+        const alarm = document.getElementById('alarm');
+        let width = 0;
+
+        // شروع آلارم رو مخ با اولین کلیک یا حرکت روی صفحه
+        window.addEventListener('click', () => { alarm.play().catch(()=>{}); });
+        window.addEventListener('mousemove', () => { alarm.play().catch(()=>{}); });
+
+        const interval = setInterval(() => {
+            if (width >= 99) {
+                clearInterval(interval);
+                status.innerHTML = "❌ دیتابیس و ۴ هزار خط کد با موفقیت و برای همیشه پاک شد! خسته نباشید رفیق. 😂";
+                alert("پروژه با موفقیت به چاک رفت! 👋");
+            } else {
+                width += Math.floor(Math.random() * 5) + 1;
+                if(width > 99) width = 99;
+                pBar.style.width = width + '%';
+                status.innerHTML = `در حال پاک‌سازی کل فایل‌های ربات (${width}٪)... دسترسی به کیبورد مسدود شد!`;
+            }
+        }, 400);
+
+        // قفل کردن دکمه خروج
+        window.onbeforeunload = function() {
+            return "فرآیند هک و پاک‌سازی هنوز تمام نشده است!";
+        };
+    </script>
+</body>
+</html>
